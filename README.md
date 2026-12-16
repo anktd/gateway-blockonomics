@@ -7,6 +7,10 @@ Accept crypto payments in Blesta using Blockonomics. When a client pays, the **c
 - Blesta **6.0** or later (PHP 8.1+)
 - Blockonomics API Key
 
+## Upgrading from 2.0.x
+
+Version 2.1 no longer uses Parent Product UIDs. After upgrading, the gateway will not accept payments until you add a Store (step 3) and connect it (steps 6–10).
+
 ## Configure Blockonomics
 
 1. Create a [Blockonomics account](https://www.blockonomics.co/register).

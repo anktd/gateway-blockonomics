@@ -35,6 +35,13 @@ $lang['Blockonomics.test_setup'] = 'Test Setup';
 $lang['Blockonomics.test_setup_network'] = 'Could not reach Blesta to run the test. Please try again.';
 
 
+// Upgrade notice (shown after upgrading from 2.0.x until the settings are saved)
+$lang['Blockonomics.upgrade_notice.intro'] = 'Blockonomics is not working after this upgrade. To get it working again:';
+$lang['Blockonomics.upgrade_notice.step_store'] = 'Add a store on the <a href="%1$s" target="_blank" rel="noopener">Blockonomics Stores</a> page with BTC enabled and the Callback URL below.'; // %1$s is the Blockonomics stores page URL
+$lang['Blockonomics.upgrade_notice.step_api_key'] = 'Enter the API Key shown on that page.';
+$lang['Blockonomics.upgrade_notice.step_test'] = 'Click Test Setup to save and check your settings.';
+
+
 $lang['Blockonomics.!error.process.unconfigured'] = 'The Blockonomics gateway is not configured yet. Please contact the merchant.';
 $lang['Blockonomics.!error.process.session'] = 'Your session has expired. Please reload the page and try again.';
 $lang['Blockonomics.!error.process.price'] = 'Could not fetch the Bitcoin price from Blockonomics. Please reload the page to try again.';

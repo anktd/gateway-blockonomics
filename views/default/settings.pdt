@@ -1,4 +1,17 @@
 <?php $this->Form->fieldHidden('callback_secret', ($meta['callback_secret'] ?? null)); ?>
+<?php if (preg_grep('/^parent_uid/', array_keys($meta))) { // Left over from 2.0.x until the settings are saved on this version ?>
+<div class="alert bg-body-tertiary border-warning-subtle d-flex align-items-start gap-2 mb-3" id="blockonomics_upgrade_notice" role="alert">
+    <i class="bi bi-exclamation-triangle-fill text-warning flex-shrink-0" aria-hidden="true"></i>
+    <div>
+        <p class="fw-semibold mb-2"><?php $this->_('Blockonomics.upgrade_notice.intro'); ?></p>
+        <ol class="mb-0 ps-3">
+            <li><?php echo $this->_('Blockonomics.upgrade_notice.step_store', true, $this->Html->safe($api_key_url)); ?></li>
+            <li><?php $this->_('Blockonomics.upgrade_notice.step_api_key'); ?></li>
+            <li><?php $this->_('Blockonomics.upgrade_notice.step_test'); ?></li>
+        </ol>
+    </div>
+</div>
+<?php } ?>
 <div class="mb-3">
     <?php
     $this->Form->label($this->_('Blockonomics.api_key', true), 'api_key', ['class' => 'form-label']);
@@ -96,6 +109,11 @@
                             html += '<div class="text-body mt-2">' + escape(strings.no_currency) + '</div>';
                         }
                         show('success', html);
+                        // The save above cleared the 2.0.x settings, so the upgrade notice no longer applies
+                        var notice = document.getElementById('blockonomics_upgrade_notice');
+                        if (notice) {
+                            notice.remove();
+                        }
                     } else {
                         show(data.status === 'setup' ? 'setup' : 'danger', render(data.message || strings.network));
                     }
